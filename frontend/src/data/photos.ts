@@ -1,20 +1,17 @@
-import bedroom1 from '../../../images/Bedroom-1.jpg';
-import bedroom2 from '../../../images/Bedroom-2.jpg';
-import bedroom3 from '../../../images/bedroom-3.jpg';
-import diningHall from '../../../images/Dining-hall.jpg';
-import hall1 from '../../../images/Hall-1.jpg';
-import hall2 from '../../../images/hall-2.jpg';
-import badminton from '../../../images/batminton.jpg';
-import kitchen from '../../../images/kitchen.jpg';
-import villa1 from '../../../images/villa-1.jpg';
-import villa2 from '../../../images/villa-2.jpg';
-import villa7 from '../../../images/villa-7.jpg';
-import villa8 from '../../../images/villa-8.jpg';
-import villa10 from '../../../images/villa-10.jpg';
-import villa11 from '../../../images/villa-11.jpg';
-import villa12 from '../../../images/villa-12.jpg';
-import villa14 from '../../../images/villa-14.jpg';
-import villa16 from '../../../images/villa-16.jpg';
+import heroNight from '../assets/images/hero/c2771624-a920-4b7a-b300-7689eee0c57f.png';
+import exteriorFront from '../assets/images/exterior/front exterior.jpeg';
+import exteriorNight from '../assets/images/exterior/WhatsApp Image 2026-08-25 at 21.51.49.jpeg';
+import bed1 from '../assets/images/rooms/Bedroom-1.jpg';
+import bed2 from '../assets/images/rooms/bedroom-2.jpeg';
+import bed3 from '../assets/images/rooms/bedroom.jpeg';
+import hall from '../assets/images/living-room/Hall.jpeg';
+import livingRoom from '../assets/images/living-room/file_0000000077608211996c862ca8121c57.png';
+import kitchen from '../assets/images/kitchen/kitchen.jpg';
+import dining from '../assets/images/dining/Dining-hall.jpg';
+import outdoor from '../assets/images/outdoor/batminton.jpg';
+import entrance from '../assets/images/entrance/WhatsApp Image 2026-08-25 at 21.51.48.jpeg';
+import surroundings14 from '../assets/images/surroundings/villa-14.jpg';
+import surroundings16 from '../assets/images/surroundings/villa-16.jpg';
 
 export interface Photo {
   id: string;
@@ -24,27 +21,35 @@ export interface Photo {
 }
 
 export const VILLA_PHOTOS: Photo[] = [
-  { id: 'hero-1', src: villa1, alt: 'Saketham Villa Exterior View 1', category: 'Hero / Exterior' },
-  { id: 'ext-2', src: villa2, alt: 'Saketham Villa Exterior View 2', category: 'Hero / Exterior' },
-  { id: 'ext-7', src: villa7, alt: 'Saketham Villa View 7', category: 'Villa / Exterior' },
-  { id: 'ext-8', src: villa8, alt: 'Saketham Villa View 8', category: 'Villa / Exterior' },
-  { id: 'ext-10', src: villa10, alt: 'Saketham Villa View 10', category: 'Villa / Exterior' },
-  { id: 'ext-11', src: villa11, alt: 'Saketham Villa View 11', category: 'Villa / Exterior' },
-  { id: 'ext-12', src: villa12, alt: 'Saketham Villa View 12', category: 'Villa / Exterior' },
-  { id: 'ext-14', src: villa14, alt: 'Saketham Villa View 14', category: 'Outdoor / Nature' },
-  { id: 'ext-16', src: villa16, alt: 'Saketham Villa View 16', category: 'Outdoor / Nature' },
-  
-  { id: 'bed-1', src: bedroom1, alt: 'Bedroom 1', category: 'Bedrooms' },
-  { id: 'bed-2', src: bedroom2, alt: 'Bedroom 2', category: 'Bedrooms' },
-  { id: 'bed-3', src: bedroom3, alt: 'Bedroom 3', category: 'Bedrooms' },
-  
-  { id: 'hall-1', src: hall1, alt: 'Living Hall 1', category: 'Hall / Living' },
-  { id: 'hall-2', src: hall2, alt: 'Living Hall 2', category: 'Hall / Living' },
-  
-  { id: 'dining', src: diningHall, alt: 'Dining Hall', category: 'Dining' },
+  // 1. Hero
+  { id: 'hero-1', src: heroNight, alt: 'Saketham Villa Night Exterior', category: 'Hero / Cover' },
+
+  // 2. Exterior
+  { id: 'ext-front', src: exteriorFront, alt: 'Villa Front Exterior', category: 'Exterior' },
+  { id: 'ext-night', src: exteriorNight, alt: 'Villa Night View', category: 'Exterior' },
+
+  // 3. Living areas
+  { id: 'living-1', src: livingRoom, alt: 'Premium Living Room', category: 'Living Room' },
+  { id: 'living-2', src: hall, alt: 'Hall', category: 'Living Room' },
+
+  // 4. Bedrooms
+  { id: 'bed-1', src: bed1, alt: 'Master Bedroom', category: 'Rooms / Bedrooms' },
+  { id: 'bed-2', src: bed2, alt: 'Bedroom 2', category: 'Rooms / Bedrooms' },
+  { id: 'bed-3', src: bed3, alt: 'Bedroom 3', category: 'Rooms / Bedrooms' },
+
+  // 5. Kitchen/dining
   { id: 'kitchen', src: kitchen, alt: 'Kitchen', category: 'Kitchen' },
-  
-  { id: 'badminton', src: badminton, alt: 'Indoor Badminton Court', category: 'Badminton' }
+  { id: 'dining', src: dining, alt: 'Dining Hall', category: 'Dining' },
+
+  // 7. Outdoor/garden
+  { id: 'outdoor-badminton', src: outdoor, alt: 'Badminton Court', category: 'Outdoor / Garden' },
+
+  // 8. Entrance
+  { id: 'entrance-1', src: entrance, alt: 'Villa Entrance Hallway', category: 'Entrance' },
+
+  // 9. Surroundings
+  { id: 'surround-14', src: surroundings14, alt: 'Property View 14', category: 'Surroundings' },
+  { id: 'surround-16', src: surroundings16, alt: 'Property View 16', category: 'Surroundings' },
 ];
 
 export const getPhotosByCategory = (category: string) => {
@@ -52,6 +57,6 @@ export const getPhotosByCategory = (category: string) => {
   return VILLA_PHOTOS.filter(photo => photo.category === category);
 };
 
-export const getHeroPhoto = () => VILLA_PHOTOS.find(p => p.id === 'ext-12') || VILLA_PHOTOS[0];
+export const getHeroPhoto = () => VILLA_PHOTOS.find(p => p.id === 'hero-1') || VILLA_PHOTOS[0];
 
 export const PHOTO_CATEGORIES = Array.from(new Set(VILLA_PHOTOS.map(p => p.category)));

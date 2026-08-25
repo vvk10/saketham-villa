@@ -15,12 +15,11 @@ export const Introduction = () => {
         <div className="flex-1 lg:pr-4">
           <span className="text-xs font-semibold tracking-[0.2em] text-[#2A3B2C]/70 uppercase mb-4 block">Welcome to Saketham Villa</span>
           <h2 className="text-4xl lg:text-5xl font-serif text-[#1A1A1A] leading-tight mb-8">
-            A Home. A Stay.<br/>
-            An Experience.
+            Your peaceful retreat <br className="hidden md:block"/> in Wayanad
           </h2>
           <div className="space-y-6 text-gray-600 text-lg font-light leading-relaxed mb-10">
             <p>
-              Saketham Villa is a charming traditional Kerala home located in Pulinjal, Wayanad. Surrounded by coffee plantations, trees and nature, the place offers complete privacy and a calm environment away from city life.
+              Saketham Villa is a private traditional Kerala home surrounded by nature. Nestled within coffee plantations and lush greenery, the place offers complete privacy and a calm environment away from city life.
             </p>
             <p>
               Whether you're looking for a peaceful family retreat or a quiet escape into nature, our doors are open to offer you a memorable stay.

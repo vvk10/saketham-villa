@@ -8,7 +8,7 @@ export const Experiences = () => {
     description: 'Immerse yourself in the tranquility of Wayanad and create lasting memories with family and friends at Saketham Villa.'
   });
 
-  const heroImage = VILLA_PHOTOS.find(p => p.id === 'badminton');
+  const heroImage = VILLA_PHOTOS.find(p => p.id === 'outdoor-badminton');
 
   return (
     <div className="w-full bg-[#FDFBF7] min-h-screen">

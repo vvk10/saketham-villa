@@ -9,10 +9,10 @@ export const Stay = () => {
 
   const heroPhoto = getHeroPhoto();
   const bedroomPhoto = VILLA_PHOTOS.find(p => p.id === 'bed-1');
-  const livingPhoto = VILLA_PHOTOS.find(p => p.id === 'hall-1');
+  const livingPhoto = VILLA_PHOTOS.find(p => p.id === 'living-1');
   const kitchenPhoto = VILLA_PHOTOS.find(p => p.id === 'kitchen');
-  const outdoorPhoto = VILLA_PHOTOS.find(p => p.id === 'ext-14');
-  const badmintonPhoto = VILLA_PHOTOS.find(p => p.id === 'badminton');
+  const outdoorPhoto = VILLA_PHOTOS.find(p => p.id === 'surround-14');
+  const badmintonPhoto = VILLA_PHOTOS.find(p => p.id === 'outdoor-badminton');
 
   return (
     <div className="w-full bg-[#FDFBF7]">

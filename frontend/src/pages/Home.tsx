@@ -18,8 +18,8 @@ export const Home = ({ onOpenModal }: HomeProps) => {
   });
 
   const heroPhoto = getHeroPhoto();
-  const interiorPhotos = VILLA_PHOTOS.filter(p => ['Bedrooms', 'Hall / Living', 'Kitchen', 'Dining'].includes(p.category)).slice(0, 5);
-  const footerPhoto = VILLA_PHOTOS.find(p => p.id === 'ext-14') || heroPhoto;
+  const interiorPhotos = VILLA_PHOTOS.filter(p => ['Rooms / Bedrooms', 'Living Room', 'Kitchen', 'Dining'].includes(p.category)).slice(0, 5);
+  const footerPhoto = VILLA_PHOTOS.find(p => p.id === 'surround-14') || heroPhoto;
 
   const handleWhatsApp = () => {
     window.open(`https://wa.me/${CONTACT_DETAILS.WHATSAPP_NUMBER.replace(/\+/g, '')}?text=Hello Saketham Villa, I would like to enquire about staying at your property.`, '_blank');
@@ -32,33 +32,44 @@ export const Home = ({ onOpenModal }: HomeProps) => {
   return (
     <div className="w-full bg-[#FDFBF7]">
       {/* 1. HERO */}
-      <section className="relative w-full h-[92vh] flex items-center justify-center overflow-hidden">
+      <section className="relative w-full h-screen min-h-[600px] flex items-center overflow-hidden">
         <div className="absolute inset-0 z-0 bg-[#1a251b]">
           <img 
             src={heroPhoto.src} 
             alt={heroPhoto.alt} 
-            className="w-full h-full object-cover object-center opacity-85 scale-105 animate-[pulse_20s_ease-in-out_infinite_alternate] brightness-95 contrast-[1.05] saturate-[1.1]" 
+            className="w-full h-full object-cover object-[center_80%]" 
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#1a251b]/60 via-[#1a251b]/30 to-[#1a251b]/80"></div>
+          {/* Removed left-side gradient since text is centered; top gradient remains for navbar */}
+          <div className="absolute top-0 left-0 right-0 h-32 bg-gradient-to-b from-black/20 to-transparent"></div>
         </div>
-        <div className="relative z-10 flex flex-col items-start md:items-center justify-center text-left md:text-center px-6 md:px-4 text-white w-full max-w-5xl mx-auto mt-12 animate-[fade-up_1s_ease-out]">
-          <span className="text-xs md:text-sm tracking-[0.3em] uppercase mb-6 text-white/90 font-medium border-l-2 md:border-l-0 md:border-b-2 border-[#E5D3B3] pl-3 md:pl-0 md:pb-2">A Private Kerala Home</span>
-          <h1 className="text-5xl md:text-7xl lg:text-8xl font-serif mb-6 leading-[1.1] drop-shadow-xl text-white">
-            Your peaceful retreat <br className="hidden md:block"/> in Wayanad
+        
+        <div className="relative z-10 flex flex-col items-center justify-center text-center px-6 md:px-12 text-white w-full max-w-5xl mx-auto mb-16 md:mb-24 animate-[fade-up_1s_ease-out]">
+          
+          {/* Eyebrow Text */}
+          <div className="flex items-center justify-center gap-4 mb-8">
+            <div className="h-[1px] w-12 bg-white/40"></div>
+            <span className="tracking-[0.2em] text-xs md:text-sm font-medium uppercase text-white/90">A Private Kerala Home</span>
+            <div className="h-[1px] w-12 bg-white/40"></div>
+          </div>
+
+          <h1 className="text-5xl md:text-6xl lg:text-7xl font-serif mb-6 leading-[1.15] drop-shadow-lg text-white">
+            Your peaceful retreat <br /> in Wayanad
           </h1>
-          <p className="max-w-2xl text-white/90 mb-10 text-lg md:text-xl font-light drop-shadow-md leading-relaxed">
-            A traditional home surrounded by lush greenery, where comfort, privacy and nature come together for a truly relaxing stay.
+          
+          <p className="max-w-2xl text-white/95 mb-10 text-lg md:text-xl font-sans font-light drop-shadow-md leading-relaxed">
+            A traditional home surrounded by lush greenery, where comfort, privacy and <br className="hidden md:block" /> nature come together for a truly relaxing stay.
           </p>
-          <div className="flex flex-col sm:flex-row gap-5 w-full sm:w-auto">
+          
+          <div className="flex flex-col sm:flex-row justify-center gap-4 w-full sm:w-auto">
             <button 
               onClick={onOpenModal}
-              className="bg-white text-[#2A3B2C] px-8 py-4 rounded-full font-medium hover:bg-[#FDFBF7] transition-all shadow-xl hover:shadow-2xl hover:-translate-y-0.5 tracking-wide"
+              className="bg-white text-[#1A251B] px-8 py-3.5 rounded-full font-medium hover:bg-[#E5D3B3] transition-all shadow-xl tracking-wide text-center"
             >
               Check Availability
             </button>
             <button 
               onClick={handleWhatsApp}
-              className="bg-transparent border border-white text-white px-8 py-4 rounded-full font-medium hover:bg-white/10 transition-all backdrop-blur-sm tracking-wide"
+              className="bg-transparent border border-white/60 text-white px-8 py-3.5 rounded-full font-medium hover:bg-white/10 transition-all shadow-xl tracking-wide text-center backdrop-blur-sm"
             >
               WhatsApp Us
             </button>

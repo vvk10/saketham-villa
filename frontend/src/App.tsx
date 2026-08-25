@@ -3,6 +3,9 @@ import { useState, useEffect } from 'react';
 import { CheckAvailability } from './components/CheckAvailability';
 import { CONTACT_DETAILS } from './config/constants';
 
+// Components
+import { Navbar } from './components/Navbar';
+
 // Pages
 import { Home } from './pages/Home';
 import { Stay } from './pages/Stay';
@@ -22,82 +25,27 @@ const ScrollToTop = () => {
   return null;
 };
 
+const PageWrapper = ({ children }: { children: React.ReactNode }) => {
+  const { pathname } = useLocation();
+  const isHome = pathname === '/';
+  
+  return (
+    <main className={`flex-grow ${isHome ? '' : 'pt-[72px] md:pt-[84px]'}`}>
+      {children}
+    </main>
+  );
+};
+
 function App() {
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  
-  const closeMobileMenu = () => setIsMobileMenuOpen(false);
 
   return (
     <Router>
       <ScrollToTop />
       <div className="min-h-screen bg-[#FDFBF7] text-[#1A1A1A] font-sans flex flex-col">
-        {/* Header */}
-        <header className="p-4 md:p-6 flex justify-between items-center w-full mx-auto fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md shadow-sm border-b border-gray-100 transition-all duration-300">
-          <div className="text-xl font-serif font-bold text-[#2A3B2C] tracking-wide ml-2 md:ml-6">
-            <Link to="/" onClick={closeMobileMenu}>SAKETHAM VILLA</Link>
-          </div>
-          
-          <nav className="hidden lg:flex gap-8 items-center font-medium text-sm text-gray-700">
-            <Link to="/" className="hover:text-[#2A3B2C] transition-colors">Home</Link>
-            <Link to="/stay" className="hover:text-[#2A3B2C] transition-colors">Stay</Link>
-            <Link to="/amenities" className="hover:text-[#2A3B2C] transition-colors">Amenities</Link>
-            <Link to="/photos" className="hover:text-[#2A3B2C] transition-colors">Photos</Link>
-            <Link to="/experiences" className="hover:text-[#2A3B2C] transition-colors">Experiences</Link>
-            <Link to="/nearby" className="hover:text-[#2A3B2C] transition-colors">Nearby</Link>
-            <Link to="/reviews" className="hover:text-[#2A3B2C] transition-colors">Reviews</Link>
-            <Link to="/contact" className="hover:text-[#2A3B2C] transition-colors">Contact</Link>
-          </nav>
+        <Navbar />
 
-          <div className="flex items-center gap-4 mr-2 md:mr-6">
-            <button 
-              onClick={() => setIsModalOpen(true)}
-              className="bg-[#2A3B2C] text-white px-5 py-2 md:px-6 md:py-2.5 rounded-md text-sm font-medium hover:bg-[#1f2b20] transition-colors shadow-sm hidden sm:block"
-            >
-              Check Availability
-            </button>
-            
-            {/* Mobile Menu Toggle */}
-            <button 
-              className="lg:hidden p-2 text-gray-600 hover:text-[#2A3B2C]"
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            >
-              {isMobileMenuOpen ? (
-                <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                </svg>
-              ) : (
-                <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-                </svg>
-              )}
-            </button>
-          </div>
-        </header>
-
-        {/* Mobile Navigation Menu */}
-        {isMobileMenuOpen && (
-          <div className="fixed inset-0 z-40 bg-white pt-[80px] flex flex-col px-6 pb-6 lg:hidden overflow-y-auto">
-            <nav className="flex flex-col gap-6 text-xl font-serif text-[#2A3B2C] mb-10 mt-4">
-              <Link to="/" onClick={closeMobileMenu}>Home</Link>
-              <Link to="/stay" onClick={closeMobileMenu}>Stay</Link>
-              <Link to="/amenities" onClick={closeMobileMenu}>Amenities</Link>
-              <Link to="/photos" onClick={closeMobileMenu}>Photos</Link>
-              <Link to="/experiences" onClick={closeMobileMenu}>Experiences</Link>
-              <Link to="/nearby" onClick={closeMobileMenu}>Nearby</Link>
-              <Link to="/reviews" onClick={closeMobileMenu}>Reviews</Link>
-              <Link to="/contact" onClick={closeMobileMenu}>Contact</Link>
-            </nav>
-            <button 
-              onClick={() => { setIsModalOpen(true); closeMobileMenu(); }}
-              className="bg-[#2A3B2C] text-white px-6 py-4 rounded-md font-medium text-center w-full mt-auto mb-8"
-            >
-              Check Availability
-            </button>
-          </div>
-        )}
-
-        <main className="flex-grow pt-[72px] md:pt-[84px]">
+        <PageWrapper>
           <Routes>
             <Route path="/" element={<Home onOpenModal={() => setIsModalOpen(true)} />} />
             <Route path="/photos" element={
@@ -117,7 +65,7 @@ function App() {
             <Route path="/reviews" element={<Reviews />} />
             <Route path="/contact" element={<Contact />} />
           </Routes>
-        </main>
+        </PageWrapper>
         
         {/* Footer */}
         <footer className="bg-[#1A251B] text-white py-16 px-6 border-t border-[#2A3B2C]">
